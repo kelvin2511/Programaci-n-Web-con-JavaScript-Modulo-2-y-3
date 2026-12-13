@@ -1,0 +1,161 @@
+/* 1. Cimientos y variables */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-principal: #1d4ed8;
+  --color-principal-oscuro: #1e40af;
+  --color-texto: #172033;
+  --color-texto-suave: #475569;
+  --color-fondo: #f8fafc;
+  --color-tarjeta: #ffffff;
+  --color-borde: #cbd5e1;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  line-height: 1.5;
+  margin: 0;
+  padding: 1.5rem;
+}
+
+/* 2. Cabecera destacada y pie discreto */
+header {
+  max-width: 960px;
+  margin: 0 auto 2rem auto;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--color-principal);
+}
+
+header h1 {
+  margin: 0;
+  color: var(--color-principal);
+  font-size: 1.75rem;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+footer {
+  max-width: 960px;
+  margin: 3rem auto 0 auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-texto-suave);
+}
+
+/* 3. Lista de tareas como tarjetas con CSS Grid */
+section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+section li {
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.badge-prioridad {
+  align-self: flex-start;
+  background-color: #dbeafe;
+  color: var(--color-principal-oscuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* 4. Formulario legible y accesible */
+form {
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-width: 540px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+textarea,
+select {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-texto);
+  background-color: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* 5. Botón principal, transición en :hover y foco visible */
+button {
+  background-color: var(--color-principal);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: var(--color-principal-oscuro);
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+  border-color: var(--color-principal);
+}
+
+/* 6. Media query para pantallas grandes */
+@media (min-width: 768px) {
+  body {
+    padding: 3rem 2rem;
+  }
+
+  header h1 {
+    font-size: 2.25rem;
+  }
+}
